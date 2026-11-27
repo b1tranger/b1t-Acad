@@ -108,6 +108,8 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!modal) return;
         modal.style.display = 'none';
         document.body.style.overflow = '';
+        const wingsListEl = document.getElementById('club-modal-wings-list');
+        if (wingsListEl) wingsListEl.innerHTML = '';
     }
 
     // Attach click listeners to club buttons

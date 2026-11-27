@@ -2,6 +2,23 @@
 tags: changelog, history, updates, logs, archive, agent-rules, guidelines, prompt-archive, anon-file-share, old-code
 -->
 
+# 27.11.26
+- **Website RAM & GPU Memory Optimization (`index.html`, `js/academic-calendar.js`, `js/changelog-modal.js`, `js/club-resources.js`, `style.css`, `sw.js`, `changes.json`)**:
+  - **Lazy-Loaded Academic Calendar PDF.js Engine (`index.html`, `js/academic-calendar.js`)**:
+    - Removed the eager `<script src=".../pdf.min.js">` from `index.html`.
+    - Updated `AcademicCalendarViewer` to dynamically inject `pdf.min.js` and load `doc/academic-calendar-2026-IMG_0001.pdf` only when `#info` is actually visible on desktop.
+    - Added `unload()` on navigation away from `#info`, calling `pdfDoc.destroy()` (terminating the PDF.js Web Worker) and clearing `#pdf-render-canvas` dimensions to `0x0` to immediately release decoded bitmap buffers. Capped initial `fitScale` to `1.5`.
+  - **Eliminated Hidden Cross-Origin SupportKori Iframe (`index.html`)**:
+    - Replaced eager `src` on `#supportkori-iframe` inside `#supportKoriModal` with `data-src` so the unused modal no longer spawns a separate cross-origin renderer process (~45 MB Private / ~90 MB Working Set) on every page load.
+  - **Modal DOM Cleanup & Lazy Media (`index.html`, `js/changelog-modal.js`, `js/club-resources.js`)**:
+    - Cleared `#changelog-modal-body` and `#club-modal-wings-list` when their respective modals close so dynamically rendered DOM nodes are not retained in memory.
+    - Added `loading="lazy" decoding="async"` to upload card images in `#Donate`.
+  - **CSS Compositor & GPU Memory Reduction (`index.html`, `style.css`)**:
+    - Removed expensive `backdrop-filter: blur(...)` rules from `.sticky-nav`, `.changelog-desktop-btn`, `.faq-tooltip-content`, `.TG-overview`, `.end-credits`, `.btn-why-donate`, `.changelog-modal-overlay`, and `.contribution-modal-overlay`, replacing them with clean high-contrast backgrounds.
+    - Removed permanent `will-change: transform` on `.shake-highlight-text` and added `content-visibility: auto;` to `.content-section`.
+  - **Verified Impact**: Headless Chrome memory profiling showed main renderer Private memory dropped from `210.35 MB` to `37.16 MB` (-82%), JS heap dropped from `28.91 MB` to `1.77 MB` (-94%), and GPU process Private memory dropped from `381.47 MB` to `126.58 MB` (-67%).
+  - Bumped `CACHE_NAME` to `'v10.6'` in [`sw.js`](sw.js) and synchronized [`changes.json`](changes.json) and [`js/changelog-modal.js`](js/changelog-modal.js).
+
 # 08.11.26
 - **Anon File Sharing Multi-Provider Dropdown & Top GitHub Button (`index.html`, `js/anon-share.js`, `style.css`, `sw.js`, `changes.json`, `js/changelog-modal.js`)**:
   - **Multi-Provider Dropdown in Anon File Sharing (`index.html`, `js/anon-share.js`)**:

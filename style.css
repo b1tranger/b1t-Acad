@@ -989,6 +989,7 @@ body {
   margin: 0 auto;
   box-sizing: border-box;
   text-align: left;
+  content-visibility: auto;
 }
 
 .content-section h2 {
@@ -1018,11 +1019,8 @@ body {
   top: 0;
   left: 0;
   width: 100%;
-  background-color: rgba(30, 30, 30, 0.85);
-  /* Semi-transparent background */
-  backdrop-filter: blur(10px);
-  /* Frosted glass effect */
-  -webkit-backdrop-filter: blur(10px);
+  background-color: rgba(30, 30, 30, 0.95);
+  /* Semi-transparent background without expensive GPU backdrop-filter */
   padding: 0.5rem 0;
   z-index: 2000;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
@@ -1159,7 +1157,6 @@ body.no-scroll {
   display: inline-block;
   vertical-align: middle;
   animation: intermittent-shake 3.8s ease-in-out infinite;
-  will-change: transform;
 }
 
 @keyframes intermittent-shake {
@@ -2400,7 +2397,6 @@ body.no-scroll {
   padding: 3rem;
   border-radius: 20px;
   box-shadow: 1px 1px 10px black;
-  backdrop-filter: blur(2px);
 }
 
 .TG-overview a {
@@ -2549,8 +2545,7 @@ body.no-scroll {
 }
 
 .end-credits {
-  background-color: #0000009a;
-  backdrop-filter: blur(2px);
+  background-color: rgba(0, 0, 0, 0.78);
   border-radius: 20px;
   box-shadow: 1px 1px 10px rgba(0, 0, 0, 0.289);
   padding: 20px;
@@ -4358,9 +4353,7 @@ now Browse Curated Resources*/
   position: fixed;
   inset: 0;
   z-index: 9999999;
-  background: rgba(0, 0, 0, 0.78);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.84);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -4945,9 +4938,7 @@ now Browse Curated Resources*/
   padding: 0.8rem 1.2rem;
   height: 45px;
   border-radius: 9999px;
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
+  background: rgba(15, 23, 42, 0.96);
   color: #e2e8f0;
   border: 1px solid rgba(100, 181, 246, 0.4);
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.4), 0 0 12px rgba(100, 181, 246, 0.15);
@@ -5104,8 +5095,6 @@ now Browse Curated Resources*/
   cursor: pointer;
   transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
 }
 
 .btn-why-donate i {
@@ -5146,9 +5135,7 @@ now Browse Curated Resources*/
   align-items: center;
   justify-content: center;
   z-index: 1000000;
-  background: rgba(0, 0, 0, 0.75);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.82);
   padding: 16px;
   box-sizing: border-box;
 }

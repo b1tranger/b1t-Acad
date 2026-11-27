@@ -961,7 +961,6 @@
       font-size: 0.9rem;
       line-height: 1.6;
       pointer-events: none;
-      backdrop-filter: blur(10px);
     }
 
     /* Instant dismissal override when clicking outside */
@@ -1955,18 +1954,20 @@
         <div class="upload-grid">
 
           <a href="https://forms.gle/QxFoDtsSwnynfWPR7" target="_blank" class="upload-card upload-card--questions">
-            <img src="images/Section-Logo/logo (8).webp" class="upload-card-image" alt="Upload Questions Icon">
+            <img src="images/Section-Logo/logo (8).webp" class="upload-card-image" alt="Upload Questions Icon"
+              loading="lazy" decoding="async">
             <span class="upload-card-text">Upload<br>Questions</span>
           </a>
 
           <a href="https://forms.gle/H9nLR87zY6xikURz8" target="_blank" class="upload-card upload-card--notes">
-            <img src="images/Section-Logo/logo (9).webp" class="upload-card-image" alt="Upload Notes Icon">
+            <img src="images/Section-Logo/logo (9).webp" class="upload-card-image" alt="Upload Notes Icon"
+              loading="lazy" decoding="async">
             <span class="upload-card-text">Upload<br>Notes</span>
           </a>
 
           <a href="#" id="btn-anon-share" class="upload-card upload-card--temp">
             <img src="images/Section-Logo/logo (10).webp" class="upload-card-image" alt="Temporary Uploads Icon"
-              style="margin-left: 0;">
+              loading="lazy" decoding="async" style="margin-left: 0;">
             <span class="upload-card-text">Anon File<br>Sharing</span>
           </a>
 
@@ -2680,9 +2681,11 @@
         <i class="fas fa-info-circle"></i> <strong>Note:</strong> You only need to paste the link in the form after
         you upload using this interface. <a href="https://catbox.moe" target="_blank"
           style="color: #ffffff; text-decoration: underline;">Catbox.moe</a>, <a href="https://file.io" target="_blank"
-          style="color: #ffffff; text-decoration: underline;">File.io</a>, <a href="https://tmpfiles.org" target="_blank"
-          style="color: #ffffff; text-decoration: underline;">Tmpfiles</a>, or <a href="https://localsend.org/" target="_blank"
-          style="color: #ffffff; text-decoration: underline;">LocalSend</a> can be used to host your files!<br><br>Please refer to
+          style="color: #ffffff; text-decoration: underline;">File.io</a>, <a href="https://tmpfiles.org"
+          target="_blank" style="color: #ffffff; text-decoration: underline;">Tmpfiles</a>, or <a
+          href="https://localsend.org/" target="_blank"
+          style="color: #ffffff; text-decoration: underline;">LocalSend</a> can be used to host your
+        files!<br><br>Please refer to
         the guide: <a href="#" id="open-guide-pdf"
           data-pdf="https://github.com/user-attachments/files/25736866/2.Anon.File.Sharing.Guide.pdf"
           style="color: #ffffff; text-decoration: underline; cursor: pointer;">GUIDE.pdf</a>
@@ -2805,8 +2808,7 @@
   <script src="js/pwa.js"></script>
   <script src="js/spa.js"></script>
   <script src="js/anon-share.js"></script>
-  <!-- Academic Calendar Viewer Support -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js"></script>
+  <!-- Academic Calendar Viewer Support (PDF.js is lazy-loaded when #info is opened) -->
   <script src="js/academic-calendar.js"></script>
   <!-- Club Resources Data & Controller -->
   <script src="js/clubs-data.js"></script>
@@ -2819,7 +2821,7 @@
       style="position: relative; background: white; border-radius: 12px; padding: 0px; max-height: 90vh; overflow: hidden; max-width: 360px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); text-align: center;">
       <button onclick="document.getElementById('supportKoriModal').style.display='none'"
         style="position: absolute; top: 18px; right: 23px; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #555;">&times;</button>
-      <iframe src="https://www.supportkori.com/widget/b1tranger?"
+      <iframe id="supportkori-iframe" data-src="https://www.supportkori.com/widget/b1tranger?"
         style="border: none; width: 320px; height: 650px; background: transparent; border-radius: 10px; overflow: hidden;"
         scrolling="no">
       </iframe>

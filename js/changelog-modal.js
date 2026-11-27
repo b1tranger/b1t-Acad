@@ -6,13 +6,24 @@
 
 // Embedded fallback data ensuring the modal ALWAYS opens even on file:// protocol or offline
 const CHANGELOG_DATA_FALLBACK = {
-  "currentVersion": "v10.5",
+  "currentVersion": "v10.6",
   "lastUpdated": "November 2026",
   "documentationUrl": "doc/history.md",
   "history": [
     {
+      "version": "v10.6",
+      "badge": "Performance",
+      "date": "27.11.26",
+      "changes": [
+        {
+          "type": "Performance",
+          "title": "Website RAM & GPU Memory Optimization (< 50 MB Renderer)",
+          "description": "Reduced main renderer Private memory from ~210 MB to ~37 MB and JS heap from ~29 MB to ~1.8 MB by lazy-loading PDF.js and AcademicCalendarViewer only when #info is active (with automatic pdfDoc.destroy() and canvas buffer cleanup on navigation away), removing the eager hidden SupportKori iframe renderer process, clearing modal DOM trees on close (Changelog & Club Wings), adding content-visibility: auto and lazy image decoding, and removing GPU-heavy backdrop-filter blur layers."
+        }
+      ]
+    },
+    {
       "version": "v10.5",
-      "badge": "Latest",
       "date": "08.11.26",
       "changes": [
         {
@@ -779,6 +790,8 @@ const ChangelogModal = {
     if (modal) {
       modal.style.setProperty('display', 'none', 'important');
       document.body.classList.remove('no-scroll');
+      const bodyEl = document.getElementById('changelog-modal-body');
+      if (bodyEl) bodyEl.innerHTML = '';
     }
   }
 };

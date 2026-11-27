@@ -13,6 +13,11 @@ const AcademicCalendarViewer = {
     canvas: null,
     ctx: null,
     resizeTimeout: null,
+    listenersBound: false,
+    loaded: false,
+    loadingPromise: null,
+    pdfJsUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.min.js',
+    pdfWorkerUrl: 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js',
 
     // Academic Calendar URL Configuration
     // Option 1: Remote URL directly from GitHub user-attachments (Commented out)
@@ -21,12 +26,37 @@ const AcademicCalendarViewer = {
     // Option 2: Local fallback URL (Active by default globally as requested)
     pdfUrl: 'doc/academic-calendar-2026-IMG_0001.pdf',
 
+    isCalendarSectionVisible() {
+        const infoSection = document.getElementById('info');
+        if (!infoSection) return false;
+        const hash = (window.location.hash || '').toLowerCase();
+        if (hash === '#info' || hash === '#book-session' || hash === '#academic-calendar-section') {
+            return true;
+        }
+        return infoSection.style.display === 'block';
+    },
+
+    ensurePdfJsLoaded() {
+        if (typeof pdfjsLib !== 'undefined') return Promise.resolve();
+        if (this.loadingPromise) return this.loadingPromise;
+
+        this.loadingPromise = new Promise((resolve, reject) => {
+            const script = document.createElement('script');
+            script.src = this.pdfJsUrl;
+            script.async = true;
+            script.onload = () => resolve();
+            script.onerror = (err) => {
+                this.loadingPromise = null;
+                reject(err);
+            };
+            document.head.appendChild(script);
+        });
+        return this.loadingPromise;
+    },
+
     init() {
-        console.log('Initializing AcademicCalendarViewer...');
-        
         // If it's a mobile viewport, do not load the PDF canvas rendering engine
         if (window.innerWidth <= 768) {
-            console.log('Mobile viewport detected. Skipping PDF.js initialization.');
             return;
         }
 
@@ -38,8 +68,38 @@ const AcademicCalendarViewer = {
         const floatingDownloadBtn = document.getElementById('floating-download-btn');
         if (floatingDownloadBtn) floatingDownloadBtn.href = this.pdfUrl;
 
-        this.setupEventListeners();
-        this.loadPDF();
+        if (!this.listenersBound) {
+            this.setupEventListeners();
+            this.listenersBound = true;
+        }
+
+        // Only load PDF.js & the PDF document when #info is actually visible
+        if (this.isCalendarSectionVisible()) {
+            if (!this.loaded) {
+                this.loaded = true;
+                this.loadPDF();
+            }
+        } else {
+            this.unload();
+        }
+    },
+
+    unload() {
+        if (this.pdfDoc) {
+            try {
+                this.pdfDoc.destroy();
+            } catch (e) {
+                // Ignore cleanup errors
+            }
+            this.pdfDoc = null;
+        }
+        if (this.canvas) {
+            this.canvas.width = 0;
+            this.canvas.height = 0;
+        }
+        this.pageRendering = false;
+        this.pageNumPending = null;
+        this.loaded = false;
     },
 
     setupEventListeners() {
@@ -138,12 +198,20 @@ const AcademicCalendarViewer = {
         }
 
         try {
+            await this.ensurePdfJsLoaded();
+
             // Configure PDF.js worker
             if (typeof pdfjsLib !== 'undefined') {
-                pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/2.16.105/pdf.worker.min.js';
+                pdfjsLib.GlobalWorkerOptions.workerSrc = this.pdfWorkerUrl;
 
                 // Load document
                 this.pdfDoc = await pdfjsLib.getDocument(this.pdfUrl).promise;
+
+                // If user navigated away while PDF was loading, immediately release it
+                if (!this.isCalendarSectionVisible()) {
+                    this.unload();
+                    return;
+                }
 
                 const pageCountElement = document.getElementById('page-count');
                 if (pageCountElement) {
@@ -184,8 +252,8 @@ const AcademicCalendarViewer = {
             // Calculate scale to fit width
             const fitScale = containerWidth / viewport.width;
 
-            // Limit fitScale to reasonable bounds (0.5 to 3.0)
-            this.scale = Math.min(Math.max(fitScale, 0.5), 3.0);
+            // Limit fitScale to reasonable bounds (0.5 to 1.5) to conserve canvas bitmap RAM
+            this.scale = Math.min(Math.max(fitScale, 0.5), 1.5);
 
             this.updateZoomIndicator();
             this.renderPage(this.pageNum);
@@ -283,10 +351,13 @@ const AcademicCalendarViewer = {
 
 };
 
-// Initialize when DOM is ready
+// Initialize when DOM is ready and react to SPA hash navigation
 document.addEventListener('DOMContentLoaded', () => {
-    // Only initialize if we're on a page containing the calendar canvas
     if (document.getElementById('pdf-render-canvas')) {
         AcademicCalendarViewer.init();
+        window.addEventListener('hashchange', () => {
+            // Run after spa.js updates section visibility
+            setTimeout(() => AcademicCalendarViewer.init(), 0);
+        });
     }
 });
