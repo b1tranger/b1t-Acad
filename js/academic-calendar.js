@@ -24,7 +24,7 @@ const AcademicCalendarViewer = {
     // pdfUrl: 'https://github.com/user-attachments/files/28764200/Academic.Calendar.2026.pdf',
 
     // Option 2: Local fallback URL (Active by default globally as requested)
-    pdfUrl: 'doc/academic-calendar-2026-IMG_0001.pdf',
+    pdfUrl: 'doc/Academic-Calendar-2027.pdf',
 
     isCalendarSectionVisible() {
         const infoSection = document.getElementById('info');
@@ -190,7 +190,7 @@ const AcademicCalendarViewer = {
             if (loadingSpinner) loadingSpinner.style.display = 'none';
             if (errorMsg) errorMsg.style.display = 'block';
             if (this.canvas) this.canvas.style.display = 'none';
-            
+
             // Hide controls toggle button since preview is not loaded
             const toggleBtn = document.getElementById('toggle-controls-btn');
             if (toggleBtn) toggleBtn.style.display = 'none';
@@ -230,7 +230,7 @@ const AcademicCalendarViewer = {
             if (loadingSpinner) loadingSpinner.style.display = 'none';
             if (errorMsg) errorMsg.style.display = 'block';
             if (this.canvas) this.canvas.style.display = 'none';
-            
+
             // Hide controls toggle button
             const toggleBtn = document.getElementById('toggle-controls-btn');
             if (toggleBtn) toggleBtn.style.display = 'none';
